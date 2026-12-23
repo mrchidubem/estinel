@@ -5,27 +5,23 @@
 **[Open Estinel](https://estinel.josephokafor.workers.dev)** · **[Case study](https://portfolio.josephokafor.workers.dev/work/estinel)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screens/estinel-home-dark.webp">
-  <img alt="Estinel's estate console: today's visitors, priority-coded alarms, live site plan, and service-charge collection" src="docs/screens/estinel-home-light.webp" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screens/estinel-dues-dark.webp">
+  <img alt="Estinel's dues screen: what each household has paid and owes, with a ledger that balances" src="docs/screens/estinel-dues-light.webp" width="100%">
 </picture>
+
+<sub>Sample estate, sample people.</sub>
 
 ## What it does
 
 - **Seven surfaces on one estate system:** an ISA-18.2 control room for multi-estate operators, a 6-pillar estate admin office, an offline-capable gatehouse tablet, an NFC patrol phone, resident apps on iPhone and Android, an Adire visitor pass, and WhatsApp or USSD flows for zero-data guests and residents.
 - **Database-enforced multi-estate isolation:** every tenant table carries `estate_id` under PostgreSQL Row-Level Security (RLS), refusing cross-estate reads and writes even if a query omitted its `WHERE` clause.
 - **Trigger-locked audit ledger:** every platform and estate write appends to a SHA-256 hash-chained `audit_ledger` where database triggers block `UPDATE`, `DELETE` and `TRUNCATE` even by the table owner.
-- **Households, domestic staff & atomic CSV imports:** 25 contract-checked endpoints across 5 estate roles (`estate_manager`, `control_room`, `gate_guard`, `patrol_guard`, `household`), streets, houses, domestic staff schedules, and all-or-nothing 5,000-row CSV street-list imports.
+- **Households, domestic staff & atomic CSV imports:** 84 contract-checked endpoints across 5 estate roles (`estate_manager`, `control_room`, `gate_guard`, `patrol_guard`, `household`), streets, houses, domestic staff schedules, and all-or-nothing 5,000-row CSV street-list imports.
 - **Private under NDPA 2023:** guards verify passes and house numbers without seeing resident phone numbers.
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/estinel-command-dark.webp">
-    <img alt="Estinel control room alarm console" src="docs/screens/estinel-command-light.webp" width="66%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/estinel-phone-dark.webp">
-    <img alt="Estinel on a phone" src="docs/screens/estinel-phone-light.webp" width="22%">
-  </picture>
+  <img alt="The control room: a panic alarm, the estate map, cameras and the steps to follow" src="docs/screens/estinel-command.webp" width="70%">
+  <img alt="The resident app: invite a visitor, pay dues, hold for emergency" src="docs/screens/estinel-resident.webp" width="25%">
 </p>
 
 ## Engineering
@@ -47,7 +43,20 @@ flowchart LR
 
 **Stack:** TypeScript, Hono, PostgreSQL (Row-Level Security), Supabase, Cloudflare Workers, Hyperdrive, Node.js, Argon2id, Vitest, Playwright, W3C Design Tokens.
 
-Estinel is rolling out across a 17-part build plan: Parts 0 and 1 (authentication, 5-role RBAC, PostgreSQL RLS fence, households, domestic staff, atomic CSV import and the immutable audit ledger) run live alongside the 7-surface console while remaining gate and billing modules wire in next.
+## Where it stands
+
+Estinel is being built in 17 parts. **Parts 0 to 8 are live:**
+
+| Live | What works |
+|:--|:--|
+| Estates and households | Sign-in, five roles, streets, houses, people, domestic staff, CSV import |
+| Visitor passes and the gate | Codes and signed QR, one visit or repeating; the guard admits or refuses, and walk-ins ring the household |
+| Live estate | An admit at the gate appears in the control room within two seconds |
+| Alarms and patrols | An alarm stays on screen until someone answers it; NFC checkpoints, shifts and guard SOS |
+| Dues | Levies, invoices, receipts and a double-entry ledger in whole kobo, with Paystack in test mode |
+| WhatsApp | Passes and notices by message, in a dry-run mode for now |
+
+USSD for plain phones is built and tested but not live yet. Votes, prepaid power, number plates and the phone apps come next, and those screens still show sample data. **50 server tests** run on a real PostgreSQL.
 
 ## Source code
 

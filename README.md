@@ -26,7 +26,7 @@
 
 ## Engineering
 
-| | |
+| Promise | How it is kept |
 |:--|:--|
 | **Row-Level Security fence** | Integration tests against real embedded PostgreSQL execute unscoped `SELECT` and cross-estate `INSERT` statements inside active transactions to prove PostgreSQL itself blocks every leak. |
 | **Tamper-evident SHA-256 ledger** | Disabling triggers as a database superuser to alter a past row immediately trips hash-chain verification and pinpoints the exact sequence number broken. |
